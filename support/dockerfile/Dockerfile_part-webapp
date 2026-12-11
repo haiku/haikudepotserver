@@ -42,6 +42,7 @@ CMD [ "java", \
     "-Dcom.sun.security.enableCRLDP=true", \
     "-Xms450m", \
     "-Xmx450m", \
+    "-XX:+ExitOnOutOfMemoryError", \
     "-XX:-UseBASE64Intrinsics", \
     "-Dfile.encoding=UTF-8", \
     "-Duser.timezone=GMT0", \
