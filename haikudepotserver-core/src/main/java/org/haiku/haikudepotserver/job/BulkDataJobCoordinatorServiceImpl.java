@@ -375,10 +375,12 @@ public class BulkDataJobCoordinatorServiceImpl implements BulkDataJobCoordinator
 
             if (shouldRenew(now, lastPkgModifiedTimestamp, job)) {
                 String renewedJobCode = jobService.submit(specification, Set.of());
-                LOGGER.info("pkg dump [{}] export renewed as [{}]", job.getGuid(), renewedJobCode);
+                LOGGER.info("pkg dump [{}] export renewed as [{}] for [{}]/[{}] with last modified [{}]",
+                        job.getGuid(), renewedJobCode, repositorySourceCode, naturalLanguage, lastPkgModifiedTimestamp);
                 return true;
             } else {
-                LOGGER.debug("pkg dump export [{}] -> renew not necessary", job.getGuid());
+                LOGGER.debug("pkg dump export [{}] for [{}]/[{}] with last modified [{}] -> renew not necessary",
+                        job.getGuid(), repositorySourceCode, naturalLanguage, lastPkgModifiedTimestamp);
             }
         } else {
             String newJobCode = jobService.submit(specification, Set.of());
