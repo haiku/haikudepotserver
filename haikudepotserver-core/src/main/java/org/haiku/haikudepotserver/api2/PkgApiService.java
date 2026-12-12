@@ -350,8 +350,20 @@ public class PkgApiService extends AbstractApiService {
                         request.getPreRelease(), request.getRevision());
 
                 PkgVersion pkgVersion = PkgVersion.tryGetForPkg(context, pkg, repositorySource, architecture, coordinates)
-                        .filter(_PkgVersion::getActive)
-                        .orElseThrow(() -> new ObjectNotFoundException(PkgVersion.class.getSimpleName(), coordinates.toString()));
+                        .orElse(null);
+
+                if (null == pkgVersion) {
+                    LOGGER.warn("unable to find the specific pkg version [{}] for pkg [{}]", coordinates, pkg.getName());
+                } else {
+                    if (!pkgVersion.getActive()) {
+                        LOGGER.warn("the specific pkg version [{}] for pkg [{}] is not active", coordinates, pkg.getName());
+                        pkgVersion = null;
+                    }
+                }
+
+                if (null == pkgVersion) {
+                    throw new ObjectNotFoundException(PkgVersion.class.getSimpleName(), coordinates.toString());
+                }
 
                 return List.of(pkgVersion);
             }
